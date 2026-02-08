@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hero - Baran By Bia</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      text-align: center;
+    }
+
+    .hero-overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: goldenrod;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+      color: goldenrod;
+      text-shadow: 1px 1px 5px black;
+    }
+
+    .hero p {
+      color: white;
+      font-size: 20px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    .hero button {
+      background-color: black;
+      color: goldenrod;
+      border: 2px solid goldenrod;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: goldenrod;
+      color: black;
+    }
+
+    .slider-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+    }
+
+    .slider-buttons button {
+      background: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero" id="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="slider-buttons">
+      <button onclick="prevSlide()">&#10094;</button>
+      <button onclick="nextSlide()">&#10095;</button>
+    </div>
+    <div class="hero-content">
+      <h1>Baran By Bia</h1>
+      <p>Drops of rain like light in every gaze,<br>
+        In Bia’s clothes, every beautiful tune stays.</p>
+      <button onclick="window.location.href='#accessories'">Shop Now</button>
+    </div>
+  </div>
+
+  <script>
+    const images = [
+      'https://images.unsplash.com/photo-1602810316687-8cf9c14b7b36?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80', // kurta/abaya
+      'https://images.unsplash.com/photo-1588359108927-6b8c67b9cb6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80', // fabric
+      'https://images.unsplash.com/photo-1631220267764-1d408d6ff37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'  // stylish shoot
+    ];
+
+    let current = 0;
+    const hero = document.getElementById("hero-section");
+
+    function updateSlide(index) {
+      hero.style.backgroundImage = `url('${images[index]}')`;
+    }
+
+    function nextSlide() {
+      current = (current + 1) % images.length;
+      updateSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + images.length) % images.length;
+      updateSlide(current);
+    }
+
+    // Auto-change every 5 seconds
+    setInterval(() => {
+      nextSlide();
+    }, 5000);
+
+    // Initialize
+    updateSlide(current);
+  </script>
+
+  <!-- Dummy Accessories Section Anchor -->
+  <div id="accessories" style="height: 300px; background: #eee; text-align: center; padding: 100px;">
+    <h2>Accessories Section</h2>
+    <p>Scroll landed here after clicking "Shop Now"</p>
+  </div>
+
+</body>
+</html>

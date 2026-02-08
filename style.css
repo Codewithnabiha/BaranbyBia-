@@ -1,0 +1,117 @@
+/* Add to <style> or style.css */
+.navbar {
+  background-color: #d3d3d3;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+}
+
+.logo a {
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  padding: 8px 12px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #eee;
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  transition: all 0.3s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-btn {
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: 1px solid #aaa;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-actions {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .nav-links.show, .nav-actions.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+    font-size: 24px;
+  }
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-actions input {
+  padding: 6px 8px;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+.cart-icon {
+  font-size: 20px;
+  text-decoration: none;
+  color: #333;
+}
+
+.auth-btn {
+  background-color: white;
+  border: 1px solid #888;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.3s;
+}
+
+.auth-btn:hover {
+  background-color: #ccc;
+}

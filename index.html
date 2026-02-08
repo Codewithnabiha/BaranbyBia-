@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baran By Bia Navbar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      background-color:black; /* grey background */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color:goldenrod;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: goldenrod;
+      font-weight: 500;
+      padding: 8px 12px;
+    }
+
+    .nav-links a:hover {
+      background-color: #bbb;
+      border-radius: 5px;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background-color: #e0e0e0;
+      padding: 10px 0;
+      min-width: 150px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 8px 16px;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-right input {
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #888;
+    }
+
+    .cart-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        margin-top: 10px;
+      }
+
+      .nav-links.show, .nav-right.show {
+        display: flex;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<script>
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('show');
+    document.querySelector('.nav-actions').classList.toggle('show');
+  }
+</script>
+<title>Hero - Baran By Bia</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      text-align: center;
+    }
+
+    .hero-overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: goldenrod;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+      color: goldenrod;
+      text-shadow: 1px 1px 5px black;
+    }
+
+    .hero p {
+      color: white;
+      font-size: 20px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    .hero button {
+      background-color: black;
+      color: goldenrod;
+      border: 2px solid goldenrod;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: goldenrod;
+      color: black;
+    }
+
+    .slider-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+    }
+
+    .slider-buttons button {
+      background: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero button {
+        font-size: 16px;
+      }
+    }
+  </style>
+<body>
+
+  <nav>
+    <div class="logo">Baran By Bia</div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li>
+        <a href="#accessories">Accessories</a>
+        <div class="dropdown">
+          <a href="#men">Men</a>
+          <a href="#women">Women</a>
+          <a href="#kids">Kids</a>
+        </div>
+      </li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+
+   <div class="nav-right" id="nav-right">
+  <input type="text" placeholder="Search..." />
+  <a href="cart.html" class="cart-icon" title="View Cart">🛒</a>
+</div>
+
+  </nav>
+
+  <!-- Example Sections -->
+  <section  style="padding:100px; background:#f0f0f0;">                         
+
+  <div class="hero" id="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="slider-buttons">
+      <button onclick="prevSlide()">&#10094;</button>
+      <button onclick="nextSlide()">&#10095;</button>
+    </div>
+    <div class="hero-content">
+      <h1>Baran By Bia</h1>
+      <p>Drops of rain like light in every gaze,<br>
+        In Bia’s clothes, every beautiful tune stays.</p>
+      <button onclick="window.location.href='#accessories'">Shop Now</button>
+    </div>
+  </div>
+
+  <script>
+    const images = [
+      'https://i.pinimg.com/736x/a3/2a/29/a32a2923b0dced88e82bc4c235fe1d4c.jpg', // kurta/abaya
+      'https://i.pinimg.com/736x/bd/99/94/bd999409899f170781a2c1d647622a59.jpg', // fabric
+      'https://i.pinimg.com/736x/fa/93/f3/fa93f3f82195e47167ce7a8282d17a27.jpg'  // stylish shoot
+    ];
+
+    let current = 0;
+    const hero = document.getElementById("hero-section");
+
+    function updateSlide(index) {
+      hero.style.backgroundImage = `url('${images[index]}')`;
+    }
+
+    function nextSlide() {
+      current = (current + 1) % images.length;
+      updateSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + images.length) % images.length;
+      updateSlide(current);
+    }
+
+    // Auto-change every 5 seconds
+    setInterval(() => {
+      nextSlide();
+    }, 5000);
+
+    // Initialize
+    updateSlide(current);
+  </script>
+
+  <!-- Dummy Accessories Section Anchor -->
+  <div id="accessories" style="height: 300px; background: #eee; text-align: center; padding: 100px;">
+    <h2>Accessories Section</h2>
+
+
+    <p>Scroll landed here after clicking "Shop Now"</p>
+  </div>
+
+
+<section id="men" style="padding:100px; background:#f9f9f9;">Men's Accessories</section>
+  <section id="women" style="padding:100px; background:#f0f0f0;">Women's Accessories</section>
+  <section id="kids" style="padding:100px; background:#fff;">Kids' Accessories</section>
+  
+  <!-- About Us Section -->
+<section id="about" style="background-color: #f4f4f4; padding: 60px 20px;">
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+    
+    <!-- Left Side - Image -->
+    <div style="flex: 1; min-width: 300px;">
+      <img src="https://i.pinimg.com/736x/91/f9/95/91f995addd44a897c3b6328b7ac431ec.jpg" alt="About Baran By Bia" style="width: 100%; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    </div>
+
+    <!-- Right Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+      <h2 style="color: goldenrod; font-size: 36px; margin-bottom: 15px;">About Baran By Bia</h2>
+      <p style="font-size: 18px; line-height: 1.7; color: #333;">
+        <strong>Baran By Bia</strong> is not just a clothing brand — it’s a celebration of culture, elegance, and the soulful rhythm of rain. Each design echoes the beauty of tradition and the boldness of modern fashion.
+        <br><br>
+        Our mission is to deliver timeless eastern wear that empowers confidence and speaks of sophistication. Whether it's a light drizzle or a festive occasion, Baran By Bia is your wardrobe’s favorite season.
+      </p>
+      <a href="#accessories" style="display: inline-block; margin-top: 25px; padding: 12px 25px; background-color: black; color: goldenrod; font-weight: bold; border-radius: 8px; text-decoration: none; transition: 0.3s;">
+        Shop Our Collection
+      </a>
+    </div>
+  </div>
+</section>
+
+  <section id="contact" style="padding:100px; background:#f0f0f0;">Contact Us Section</section>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+      document.getElementById('nav-right').classList.toggle('show');
+    }
+  </script>
+
+ 
+</body>
+</html>
